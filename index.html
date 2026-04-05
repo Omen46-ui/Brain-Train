@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brain Train — Entraîneur Cérébral</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="corner-deco"></div>
+
+<div id="app">
+
+  <!-- HEADER -->
+  <header>
+    <img src="images/logomainmenu.png" class="header-logo" alt="Brain Train" />
+    <div class="player-area">
+      <span class="player-label">👤</span>
+      <input id="playerName" class="input-player" placeholder="Pseudo..." />
+    </div>
+  </header>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <button class="nav-btn active" data-screen="home">
+      <img src="images/menu.png" alt="Accueil" />
+      Accueil
+    </button>
+    <button class="nav-btn" data-screen="math">
+      <img src="images/calcul.png" alt="Calcul" />
+      Calcul
+    </button>
+    <button class="nav-btn" data-screen="memory">
+      <img src="images/memory.png" alt="Mémoire" />
+      Mémoire
+    </button>
+    <button class="nav-btn" data-screen="memory2">
+      <img src="images/defile.png" alt="Défilé" />
+      Défilé
+    </button>
+    <button class="nav-btn" data-screen="reaction">
+      <img src="images/reflexe.png" alt="Réflexe" />
+      Réflexe
+    </button>
+    <button class="nav-btn" data-screen="anagram">
+      <img src="images/questions.png" alt="Questions" />
+      Questions
+    </button>
+  </nav>
+
+  <!-- MAIN CARD -->
+  <div class="main-card">
+
+    <!--  ACCUEIL -->
+    <div id="home" class="screen active">
+      <div class="home-hero">
+        <div class="home-circle-wrap">
+          <!-- cercle tournant en arrière-plan -->
+          <img src="images/cerclerose.png" class="home-circle-bg" alt="" />
+          <!-- logo centré -->
+          <img src="images/logomainmenu.png" class="home-logo-center" alt="Brain Train" />
+
+          <!-- boutons de jeu en disposition radiale -->
+          <div class="home-menu-btn home-btn-memory" data-screen="memory">
+            <div class="btn-frame">
+              <img src="images/cadre_bleu.png" alt="" />
+              <span class="btn-label">Memory</span>
+            </div>
+          </div>
+
+          <div class="home-menu-btn home-btn-calcul" data-screen="math">
+            <div class="btn-frame">
+              <img src="images/grand_cadre_jaune.png" alt="" />
+              <span class="btn-label">Calcul</span>
+            </div>
+          </div>
+
+          <div class="home-menu-btn home-btn-reflexe" data-screen="reaction">
+            <div class="btn-frame">
+              <img src="images/cadre_bleu.png" alt="" />
+              <span class="btn-label">Réflexe</span>
+            </div>
+          </div>
+
+          <div class="home-menu-btn home-btn-questions" data-screen="anagram">
+            <div class="btn-frame">
+              <img src="images/grand_cadre_jaune.png" alt="" />
+              <span class="btn-label">Questions</span>
+            </div>
+          </div>
+
+          <div class="home-menu-btn home-btn-defile" data-screen="memory2">
+            <div class="btn-frame">
+              <img src="images/cadre_bleu.png" alt="" />
+              <span class="btn-label">Défilé</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scores + Reset -->
+        <div style="width:100%">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-family:var(--font-head);font-size:20px">🏆 Meilleurs scores</span>
+            <button class="btn-game btn-ghost" id="resetScores" style="font-size:13px;padding:8px 16px">
+              🗑 Réinitialiser
+            </button>
+          </div>
+          <div class="score-grid" id="scoresList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALCUL -->
+    <div id="math" class="screen">
+      <div class="screen-title">
+        <img src="images/calcul.png" alt="Calcul" />
+        <h2>Calcul express</h2>
+      </div>
+      <p class="game-desc">Résous un maximum d'opérations en 30 secondes. Utilise ton clavier ou clique sur Valider !</p>
+
+      <div class="info-bar">
+        <div class="info-chip">⏱ Temps <span id="mathTimer">30</span> s</div>
+        <div class="info-chip">⭐ Score <span id="mathScore">0</span></div>
+        <button class="btn-game btn-yellow" id="mathStart">▶ Démarrer</button>
+      </div>
+
+      <div style="text-align:center;margin-bottom:20px">
+        <div class="math-expr" id="mathExpr">?</div>
+      </div>
+
+      <div class="math-row">
+        <input id="mathAnswer" class="game-input" placeholder="= ?" type="number" />
+        <button class="btn-game btn-blue" id="mathSubmit">✓ Valider</button>
+      </div>
+    </div>
+
+    <!-- MÉMOIRE -->
+    <div id="memory" class="screen">
+      <div class="screen-title">
+        <img src="images/memory.png" alt="Mémoire" />
+        <h2>Mémoire</h2>
+      </div>
+      <p class="game-desc">Observe la séquence de couleurs, puis reproduis-la dans le bon ordre.</p>
+
+      <div class="info-bar">
+        <div class="info-chip">📶 Niveau <span id="memLevel">1</span></div>
+        <button class="btn-game btn-yellow" id="memStart">▶ Démarrer</button>
+        <button class="btn-game btn-ghost" id="memStrict">Mode strict : <span id="memStrictState">OFF</span></button>
+      </div>
+
+      <div class="mem-grid" id="memBoard"></div>
+    </div>
+
+    <!-- DÉFILÉ (Mémoire 2) -->
+    <div id="memory2" class="screen">
+      <div class="screen-title">
+        <img src="images/defile.png" alt="Défilé" />
+        <h2>Mémoire : Défilé d'objets</h2>
+      </div>
+      <p class="game-desc">Observe les objets qui défilent et compte combien de fois l'objet cible apparaît !</p>
+
+      <div class="info-bar">
+        <div class="info-chip">🎯 Cible <span id="targetObject" style="font-size:22px">🍎</span></div>
+        <div class="info-chip">⭐ Score <span id="mem2Score">0</span></div>
+        <button class="btn-game btn-yellow" id="mem2Start">▶ Démarrer</button>
+      </div>
+
+      <div class="memory2-stage" id="memory2Board"></div>
+
+      <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <input id="mem2Input" class="game-input" type="number" placeholder="Combien ?" style="width:130px"/>
+        <button class="btn-game btn-blue" id="mem2Submit">✓ Valider</button>
+      </div>
+    </div>
+
+    <!-- RÉFLEXE  -->
+    <div id="reaction" class="screen">
+      <div class="screen-title">
+        <img src="images/reflexe.png" alt="Réflexe" />
+        <h2>Réflexe</h2>
+      </div>
+      <p class="game-desc">Clique dès que la couleur devient verte ! Teste ta vitesse de réaction.</p>
+
+      <div class="info-bar">
+        <div class="info-chip">⚡ Temps <span id="reactTime">—</span> ms</div>
+        <div class="info-chip">🏅 Record <span id="reactBest">—</span> ms</div>
+      </div>
+
+      <div id="reactBox" class="react-box">Clique pour démarrer</div>
+    </div>
+
+    <!--  QUESTIONS (Anagrammes) -->
+    <div id="anagram" class="screen">
+      <div class="screen-title">
+        <img src="images/questions.png" alt="Questions" />
+        <h2>Anagrammes</h2>
+      </div>
+      <p class="game-desc">Retrouve le mot caché derrière ces lettres mélangées. 60 secondes pour marquer un max !</p>
+
+      <div class="info-bar">
+        <div class="info-chip">⏱ Temps <span id="anaTimer">60</span> s</div>
+        <div class="info-chip">⭐ Score <span id="anaScore">0</span></div>
+        <button class="btn-game btn-yellow" id="anaStart">▶ Démarrer</button>
+      </div>
+
+      <div style="text-align:center;margin-bottom:20px">
+        <div class="scramble-word" id="anaScramble">?</div>
+      </div>
+
+      <div class="math-row">
+        <input id="anaAnswer" class="game-input" placeholder="Ton mot..." style="width:180px"/>
+        <button class="btn-game btn-blue" id="anaSubmit">✓ Valider</button>
+      </div>
+    </div>
+
+  </div><!-- /.main-card -->
+</div><!-- /#app -->
+
+<div class="feedback-flash" id="feedbackFlash" style="display:none">
+  <img id="feedbackImg" src="" alt="" />
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
